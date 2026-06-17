@@ -1,5 +1,3 @@
-# Rules
-
 Each player starts with **5 dice**. Each round:
 
 1. All active players roll their dice in secret.

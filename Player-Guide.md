@@ -1,5 +1,3 @@
-# Player Guide
-
 Everything you need to write a bot and compete in the league.
 
 ---
