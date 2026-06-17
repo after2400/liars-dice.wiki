@@ -11,7 +11,7 @@ Open a PR that adds a single `.py` file to `players/`. The file must:
 1. Be named after the class it contains — `fred.py` must define `class Fred`
 2. Have a class name unique across the league — CI rejects duplicates (`Fred` already exists? try `Fred_<username>`)
 3. Implement the `algo` method (see [Player API](#player-api) below)
-4. Optionally set a `name` attribute (display name, ≤ 25 chars, no parentheses)
+4. Optionally set a `name` attribute (display name, ≤ 25 chars, no parentheses — see below)
 
 ```python
 from game.components.bets import Bet
@@ -40,6 +40,8 @@ The PR is validated and auto-merged. Your player competes starting from the next
 **Removing your player:** open a PR that deletes your file. Self-removals are auto-merged.
 
 > **PR rules (enforced by CI):** Each PR must touch only files under `players/` and add or modify exactly one file.
+
+**Display name collisions:** if two players share the same `name`, the engine automatically appends each player's GitHub username in parentheses — e.g. `Fred (zachaustin01)`. Parentheses are reserved for this suffix, which is why they're prohibited in your `name` attribute.
 
 ---
 
