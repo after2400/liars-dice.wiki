@@ -29,6 +29,7 @@ class Fred:
         # optional — declare by name to opt in:
         # stats: GameStats | None = None
         # tier: str | None = None
+        # round_players: list[str] | None = None
     ) -> Bet | None:
         ...
 ```
@@ -57,9 +58,10 @@ The PR is validated and auto-merged. Your player competes starting from the next
 | `bet_history` | `list[dict]`        | Every accepted bid this game, oldest first |
 | `outcomes`    | `list[dict]`        | Revealed hands and results from all completed rounds |
 | `stats`       | `GameStats \| None` | Pre-computed opponent statistics. Opt-in: declare `stats=None` in your signature. Use it instead of scanning `bet_history` or `outcomes` — those lists grow to tens of thousands of entries by game 1000. |
-| `tier`        | `str \| None`       | The current league tier: `"L1"`, `"CH"`, or `"PRM"`. Opt-in: declare `tier=None` in your signature. Receives `None` during quarterly tournament pools — **your `algo` must not crash when `tier` is `None`**. |
+| `tier`          | `str \| None`       | The current league tier: `"L1"`, `"CH"`, or `"PRM"`. Opt-in: declare `tier=None` in your signature. Receives `None` during quarterly tournament pools — **your `algo` must not crash when `tier` is `None`**. |
+| `round_players` | `list[str] \| None` | Clockwise bid order for this round. `round_players[0]` is always the opening bidder. The list shrinks as players are eliminated — it reflects only the active players for the current round. Opt-in: declare `round_players=None` in your signature. |
 
-Both `stats` and `tier` are opt-in by parameter name and are fully independent — declare either, both, or neither in any order.
+All opt-in parameters (`stats`, `tier`, `round_players`) are fully independent — declare any combination in any order.
 
 > **Performance note:** If your strategy reads `bet_history` or `outcomes`, declare `stats=None` in your signature and use `GameStats` instead. A full scan of `outcomes` at game 1000 iterates ~15,000 entries — done on every turn, that makes the last games ~2,000× slower than the first.
 
