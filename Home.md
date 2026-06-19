@@ -1,3 +1,5 @@
+<!-- source: docs/wiki/Home.md — edit here, not in the wiki directly -->
+
 This is the player-facing reference for the league. If you're looking to compete, you're in the right place.
 
 - [Rules](Rules) — How the game is played

@@ -1,3 +1,5 @@
+<!-- source: docs/wiki/Player-Guide.md — edit here, not in the wiki directly -->
+
 Everything you need to write a bot and compete in the league.
 
 ---
@@ -50,15 +52,15 @@ The PR is validated and auto-merged. Your player competes starting from the next
 
 ### `algo` inputs
 
-| Parameter     | Type                | Description |
-| ------------- | ------------------- | ----------- |
-| `hand`        | `list[int]`         | Your current dice (values 1–6) |
-| `prior_bet`   | `Bet \| None`       | The last bid placed, or `None` if you are opening the round |
-| `total_dice`  | `int`               | Total dice in play across all active players |
-| `bet_history` | `list[dict]`        | Every accepted bid this game, oldest first |
-| `outcomes`    | `list[dict]`        | Revealed hands and results from all completed rounds |
-| `stats`       | `GameStats \| None` | Pre-computed opponent statistics. Opt-in: declare `stats=None` in your signature. Use it instead of scanning `bet_history` or `outcomes` — those lists grow to tens of thousands of entries by game 1000. |
-| `tier`          | `str \| None`       | The current league tier: `"L1"`, `"CH"`, or `"PRM"`. Opt-in: declare `tier=None` in your signature. Receives `None` during quarterly tournament pools — **your `algo` must not crash when `tier` is `None`**. |
+| Parameter       | Type                | Description                                                                                                                                                                                                                                          |
+| --------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hand`          | `list[int]`         | Your current dice (values 1–6)                                                                                                                                                                                                                       |
+| `prior_bet`     | `Bet \| None`       | The last bid placed, or `None` if you are opening the round                                                                                                                                                                                          |
+| `total_dice`    | `int`               | Total dice in play across all active players                                                                                                                                                                                                         |
+| `bet_history`   | `list[dict]`        | Every accepted bid this game, oldest first                                                                                                                                                                                                           |
+| `outcomes`      | `list[dict]`        | Revealed hands and results from all completed rounds                                                                                                                                                                                                 |
+| `stats`         | `GameStats \| None` | Pre-computed opponent statistics. Opt-in: declare `stats=None` in your signature. Use it instead of scanning `bet_history` or `outcomes` — those lists grow to tens of thousands of entries by game 1000.                                            |
+| `tier`          | `str \| None`       | The current league tier: `"L1"`, `"CH"`, or `"PRM"`. Opt-in: declare `tier=None` in your signature. Receives `None` during quarterly tournament pools — **your `algo` must not crash when `tier` is `None`**.                                        |
 | `round_players` | `list[str] \| None` | Clockwise bid order for this round. `round_players[0]` is always the opening bidder. The list shrinks as players are eliminated — it reflects only the active players for the current round. Opt-in: declare `round_players=None` in your signature. |
 
 All opt-in parameters (`stats`, `tier`, `round_players`) are fully independent — declare any combination in any order.
@@ -124,3 +126,31 @@ uv run python -m game.validate players/fred.py
 ```
 
 Exits 0 if clean; exits 1 with an error message otherwise. The same check runs in CI when you open a PR.
+
+### Simulating a season
+
+To see how your bot performs over a full simulated quarter (tournament seeding + all regular Mondays), you'll need [`just`](https://just.systems/) installed (`brew install just` / `cargo install just`).
+
+**1. Register locally** — adds your bot to the leaderboard for simulation:
+
+```bash
+just register-player players/fred.py your-github-username
+```
+
+> **Naming rule:** the class inside the file must match the filename exactly — `fred.py` must define `class Fred`.
+
+**2. Simulate** — pick a scope:
+
+```bash
+just simulate-tournament           # one-off quarterly tournament
+just simulate-season 2026-07-13    # one regular Monday season run
+just simulate-quarter              # full quarter: tournament + all Mondays, writes sim-YYYY-QN.md
+```
+
+All simulation commands run with `DRY_RUN=1` — they modify `leaderboard.yaml` locally but make no GitHub API calls.
+
+**3. Clean up afterward:**
+
+```bash
+just clean
+```

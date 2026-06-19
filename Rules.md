@@ -1,3 +1,5 @@
+<!-- source: docs/wiki/Rules.md — edit here, not in the wiki directly -->
+
 Each player starts with **5 dice**. The first round of each game opens with a randomly chosen player. Each round:
 
 1. All active players roll their dice in secret.
